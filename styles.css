@@ -511,16 +511,18 @@ body .banner.result-0 { background: #6b6290; }
 
 /* ---------- Character ---------- */
 .character {
-  position: absolute;
-  bottom: 0;
-  height: min(40vh, 66%);
+  position: static;
+  flex: none;
+  min-height: 0;
+  margin-top: .6rem;
+  align-self: center;
+  height: min(36vh, 20rem);
   aspect-ratio: 440 / 640;
   pointer-events: none;
   transform-origin: 50% 100%;
   transition: opacity .4s ease, scale .4s ease, filter .4s ease;
 }
-.character--0 { left: 0; }
-.character--1 { right: 0; }
+.character--0, .character--1 { left: auto; right: auto; }
 .character--blip { aspect-ratio: 260 / 360; }
 .character object { width: 100%; height: 100%; display: block; }
 /* the team that isn't playing stands back a little */
@@ -706,7 +708,9 @@ body .banner.result-0 { background: #6b6290; }
   .spectrum-label--right::after  { content: " ▶"; display: inline; position: static; transform: none; font-size: 1em; color: inherit; text-shadow: none; }
   .dial-wrap { height: auto; }
   #dial { height: auto; }
-  .character { height: 4.6rem; bottom: auto; top: -1rem; }
+  .character { position: absolute; flex: none; height: 4.6rem; bottom: auto; top: -1rem; margin: 0; align-self: auto; }
+  .character--0 { left: 0; }
+  .character--1 { right: 0; }
   .banner { max-width: calc(100% - 7rem); }
   .float-score { font-size: 4rem; }
 
