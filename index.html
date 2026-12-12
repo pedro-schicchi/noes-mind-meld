@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noe's Mind Meld</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Chunky friendly font (falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-active="0">
+
+  <!-- ================= SETUP SCREEN ================= -->
+  <section id="screen-setup" class="screen screen--setup is-active" aria-label="Game setup">
+    <!-- Team characters: [0] Watermelons = assets/character.svg, [1] Cats = assets/placeholder-character.svg -->
+    <object id="setup-character-0" class="setup-character" type="image/svg+xml" data="assets/character.svg" aria-hidden="true" tabindex="-1"></object>
+    <div class="setup-card">
+      <h1 class="logo"><small>Noe's</small> Mind<span>Meld</span></h1>
+      <p class="tagline">Give a clue. Read your team's mind. Hit the target!</p>
+
+      <form id="setup-form" autocomplete="off">
+        <div class="team-inputs">
+          <label class="team-field team-field--a">
+            <span>Team 1</span>
+            <input id="team-a-name" maxlength="16" value="Watermelons" required>
+          </label>
+          <label class="team-field team-field--b">
+            <span>Team 2</span>
+            <input id="team-b-name" maxlength="16" value="Cats" required>
+          </label>
+        </div>
+
+        <fieldset class="starter">
+          <legend>Who starts?</legend>
+          <label class="pill"><input type="radio" name="starter" value="0" checked><span id="starter-a-label">Watermelons</span></label>
+          <label class="pill"><input type="radio" name="starter" value="1"><span id="starter-b-label">Cats</span></label>
+          <label class="pill"><input type="radio" name="starter" value="random"><span>🎲 Random</span></label>
+        </fieldset>
+
+        <label class="toggle">
+          <input type="checkbox" id="bonus-toggle">
+          <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+          <span class="toggle__text">
+            Opponent left/right bonus
+            <small>The other team guesses if the target is left or right of the pointer, for +1.</small>
+          </span>
+        </label>
+
+        <button class="btn btn--primary btn--big" type="submit">Let's play! ▶</button>
+      </form>
+
+      <details class="how-to">
+        <summary>How to play</summary>
+        <ol>
+          <li>Your team picks a <b>clue-giver</b>. Everyone else looks away while they <b>Peek</b> at the hidden target.</li>
+          <li>The clue-giver says a clue out loud that sits on the spectrum, e.g. <i>Cold ↔ Hot</i>: "a cup of tea".</li>
+          <li>The team drags the <b>red pointer</b> to where they think the target is, then <b>Reveal</b>!</li>
+          <li>Center band = <b>4</b>, next to it = <b>3</b>, outer bands = <b>2</b>. First team to <b>10</b> wins.</li>
+        </ol>
+      </details>
+    </div>
+    <object id="setup-character-1" class="setup-character setup-character--blip" type="image/svg+xml" data="assets/placeholder-character.svg" aria-hidden="true" tabindex="-1"></object>
+  </section>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <section id="screen-game" class="screen screen--game" aria-label="Game">
+
+    <!-- Scoreboard -->
+    <header class="scoreboard">
+      <div class="team team--a" id="team-0">
+        <div class="team__row">
+          <span class="team__name" id="team-0-name">Team 1</span>
+          <span class="team__turn">Playing</span>
+          <span class="team__score" id="team-0-score">0</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress__fill" id="team-0-progress"></div></div>
+      </div>
+
+      <div class="scoreboard__mid">
+        <div class="goal">First to <b>10</b></div>
+        <div class="scoreboard__tools">
+          <button id="mute-btn" class="icon-btn" type="button" aria-pressed="false" title="Mute sounds (M)" aria-label="Mute sounds">🔊</button>
+          <button id="quit-btn" class="icon-btn" type="button" title="Back to setup" aria-label="Back to setup">✕</button>
+        </div>
+      </div>
+
+      <div class="team team--b" id="team-1">
+        <div class="team__row">
+          <span class="team__name" id="team-1-name">Team 2</span>
+          <span class="team__turn">Playing</span>
+          <span class="team__score" id="team-1-score">0</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress__fill" id="team-1-progress"></div></div>
+      </div>
+    </header>
+
+    <!-- Stage: banner, spectrum ends, dial, character -->
+    <main class="stage">
+      <div class="banner" id="banner" aria-live="polite">🎯 Team's turn</div>
+
+      <div class="side side--left">
+        <div class="spectrum-label spectrum-label--left" id="label-left">Cold</div>
+      </div>
+
+      <div class="dial-wrap" id="dial-wrap">
+        <!-- Dial: center (0,0) sits on the baseline; angle 0° = left end, 180° = right end -->
+        <svg id="dial" viewBox="-118 -118 236 134" preserveAspectRatio="xMidYMax meet" aria-label="Spectrum dial">
+          <defs>
+            <!-- the visible half-disc of the face -->
+            <clipPath id="clip-face"><path d="M -100 0 A 100 100 0 0 1 100 0 Z"/></clipPath>
+            <!-- everything above the baseline (the cover swings below it when open) -->
+            <clipPath id="clip-top"><rect x="-120" y="-120" width="240" height="120"/></clipPath>
+            <!-- the cover's own half-disc, so the swirl stays inside it while it spins -->
+            <clipPath id="clip-cover"><path d="M -103 0 A 103 103 0 0 1 103 0 Z"/></clipPath>
+          </defs>
+
+          <path class="dial-rim" d="M -112 0 A 112 112 0 0 1 112 0 Z"/>
+
+          <g clip-path="url(#clip-face)">
+            <path class="dial-face" d="M -100 0 A 100 100 0 0 1 100 0 Z"/>
+            <g id="ticks"></g>
+            <!-- target bands are built by game.js and rotated into place -->
+            <g id="target" visibility="hidden"></g>
+          </g>
+
+          <!-- cover: rotates 180° clockwise to open (swings below the baseline) -->
+          <g clip-path="url(#clip-top)">
+            <g id="cover">
+              <path class="cover__half" d="M -103 0 A 103 103 0 0 1 103 0 Z"/>
+              <g clip-path="url(#clip-cover)"><g id="cover-swirl"></g></g>
+              <path class="cover__edge" d="M -103 0 A 103 103 0 0 1 103 0"/>
+              <text class="cover__q" x="0" y="-38">?</text>
+              <text class="cover__title" x="0" y="-18">NOE'S MIND MELD</text>
+            </g>
+          </g>
+
+          <!-- pointer: drawn pointing left (0°), rotated by game.js -->
+          <g id="pointer" class="pointer" transform="rotate(90)" tabindex="0" role="slider"
+             aria-label="Guess pointer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <line class="pointer__hit" x1="0" y1="0" x2="-96" y2="0"/>
+            <line class="pointer__outline" x1="0" y1="0" x2="-84" y2="0"/>
+            <line class="pointer__line" x1="0" y1="0" x2="-84" y2="0"/>
+            <circle class="pointer__grab" cx="-86" cy="0" r="17"/>
+            <circle class="pointer__knob" cx="-86" cy="0" r="9.5"/>
+            <circle class="pointer__shine" cx="-88.5" cy="-3" r="2.6"/>
+          </g>
+
+          <circle class="hub" r="10"/>
+          <circle class="hub-dot" r="4"/>
+          <rect class="dial-base" x="-118" y="0" width="236" height="12" rx="6"/>
+        </svg>
+        <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+      </div>
+
+      <div class="side side--right">
+        <div class="spectrum-label spectrum-label--right" id="label-right">Hot</div>
+      </div>
+
+      <!-- Team characters (see README): left = team 1, right = team 2 -->
+      <div class="character character--0" id="character-wrap-0">
+        <object id="character-0" type="image/svg+xml" data="assets/character.svg" aria-label="Team 1 character" tabindex="-1"></object>
+      </div>
+      <div class="character character--1 character--blip" id="character-wrap-1">
+        <object id="character-1" type="image/svg+xml" data="assets/placeholder-character.svg" aria-label="Team 2 character" tabindex="-1"></object>
+      </div>
+    </main>
+
+    <!-- Controls: shown in play order, only the next valid step is enabled -->
+    <footer class="controls">
+      <p class="hint" id="hint" aria-live="polite"></p>
+      <div class="actions" id="actions">
+        <button class="btn btn--small" id="btn-newcard" type="button" title="Redraw once per turn (N)">🔄 New card</button>
+        <span class="actions__sep" aria-hidden="true"></span>
+        <button class="btn step" id="btn-spin" type="button"><span class="step__num"></span>🎡 Spin</button>
+        <button class="btn step" id="btn-peek" type="button"><span class="step__num"></span><span id="peek-label">👀 Peek</span></button>
+        <button class="btn step" id="btn-lock" type="button" hidden><span class="step__num"></span>📌 Lock</button>
+        <div class="bonus-choice step" id="bonus-choice" hidden>
+          <span class="step__num"></span>
+          <span class="bonus-choice__who" id="bonus-who">Opponent:</span>
+          <button class="btn btn--small" id="btn-left" type="button" aria-pressed="false">◀ Left</button>
+          <button class="btn btn--small" id="btn-right" type="button" aria-pressed="false">Right ▶</button>
+        </div>
+        <button class="btn step" id="btn-reveal" type="button"><span class="step__num"></span>✨ Reveal</button>
+        <button class="btn" id="btn-next" type="button">Next turn ▶</button>
+      </div>
+      <p class="keys"><kbd>Space</kbd> next step · <kbd>←</kbd> <kbd>→</kbd> move pointer (<kbd>Shift</kbd> = faster) · <kbd>N</kbd> new card · <kbd>M</kbd> mute</p>
+    </footer>
+  </section>
+
+  <!-- ================= WIN SCREEN ================= -->
+  <section id="screen-win" class="screen screen--win" aria-label="Winner">
+    <div class="win-card">
+      <object id="win-character-0" class="win-character" type="image/svg+xml" data="assets/character.svg" aria-hidden="true" tabindex="-1"></object>
+      <object id="win-character-1" class="win-character win-character--blip" type="image/svg+xml" data="assets/placeholder-character.svg" aria-hidden="true" tabindex="-1"></object>
+      <div class="win-card__text">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <p class="win-kicker">And the winner is…</p>
+        <h2 class="win-title" id="winner-name">Team</h2>
+        <p class="final-score" id="final-score">10 – 7</p>
+        <div class="win-actions">
+          <button class="btn btn--primary btn--big" id="btn-again" type="button">Play again</button>
+          <button class="btn" id="btn-change" type="button">Change teams</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="spectrums.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

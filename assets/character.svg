@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 640" width="440" height="640" id="girlfriend-character" data-expression="neutral" xmlns:c2pa="http://c2pa.org/manifest">
+  <!--
+    Noe's Mind Meld: Watermelons' character (game copy of girlfriend-character.svg).
+    The game sends moods with postMessage; the script at the bottom maps them:
+      idle → neutral · cranking → arms-up cheering while the wheel spins ·
+      happy → happy (arms pump) · sad → sad.
+    Expressions: set the root attribute data-expression="neutral" | "happy" | "sad".
+    Each expression also switches the arm pose: neutral = arms at sides,
+    happy = arms up cheering, sad = arms hanging limp. Arms live in #arms.
+  -->
+  <style>
+    .expr { display: none; }
+    #girlfriend-character[data-expression="neutral"] #expr-neutral,
+    #girlfriend-character[data-expression="happy"] #expr-happy,
+    #girlfriend-character[data-expression="sad"] #expr-sad,
+    #girlfriend-character[data-expression="neutral"] #pose-neutral,
+    #girlfriend-character[data-expression="happy"] #pose-happy,
+    #girlfriend-character[data-expression="sad"] #pose-sad { display: inline; }
+    .ol { stroke: #3a2620; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+
+    /* ---- Noe's Mind Meld game hooks ---- */
+    #pose-happy { transform-box: view-box; }
+    /* cheering while the wheel spins */
+    #girlfriend-character.cranking #pose-neutral { display: none; }
+    #girlfriend-character.cranking #pose-happy   { display: inline; animation: pump 0.45s ease-in-out infinite; }
+    /* bullseye: pump the arms a few times */
+    #girlfriend-character.happy #pose-happy      { animation: pump 0.45s ease-in-out 4; }
+    @keyframes pump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(14px); } }
+    @media (prefers-reduced-motion: reduce) {
+      #pose-happy { animation: none !important; }
+    }
+  </style>
+  <defs>
+    <clipPath id="top-clip">
+      <path d="M158 292 Q158 276 178 272 L198 268 Q220 280 242 268 L262 272 Q282 276 282 294 Q276 350 268 402 Q220 410 172 402 Q164 350 158 292 Z"/>
+    </clipPath>
+    <clipPath id="sleeve-l-clip"><path d="M180 272 Q150 276 142 302 L138 328 Q152 334 166 330 L162 296 Z"/></clipPath>
+    <clipPath id="sleeve-r-clip"><path d="M260 272 Q290 276 298 302 L302 328 Q288 334 274 330 L278 296 Z"/></clipPath>
+    <g id="stripes">
+      <rect x="100" y="250" width="240" height="17" fill="#f7e08a"/>
+      <rect x="100" y="267" width="240" height="17" fill="#f6b18c"/>
+      <rect x="100" y="284" width="240" height="17" fill="#b9a3e8"/>
+      <rect x="100" y="301" width="240" height="17" fill="#f7e08a"/>
+      <rect x="100" y="318" width="240" height="17" fill="#7fd8c3"/>
+      <rect x="100" y="335" width="240" height="17" fill="#ee5a8e"/>
+      <rect x="100" y="352" width="240" height="17" fill="#f7a8c4"/>
+      <rect x="100" y="369" width="240" height="17" fill="#b9a3e8"/>
+      <rect x="100" y="386" width="240" height="17" fill="#7fd8c3"/>
+      <rect x="100" y="403" width="240" height="17" fill="#f6b18c"/>
+    </g>
+    <g id="sleeve-l"><g clip-path="url(#sleeve-l-clip)"><use href="#stripes"/></g><path class="ol" fill="none" d="M180 272 Q150 276 142 302 L138 328 Q152 334 166 330 L162 296"/></g>
+    <g id="sleeve-r"><g clip-path="url(#sleeve-r-clip)"><use href="#stripes"/></g><path class="ol" fill="none" d="M260 272 Q290 276 298 302 L302 328 Q288 334 274 330 L278 296"/></g>
+    <clipPath id="sleeve-lu-clip"><path d="M184 272 Q160 266 136 260 L122 286 Q142 302 166 312 Z"/></clipPath>
+    <clipPath id="sleeve-ru-clip"><path d="M256 272 Q280 266 304 260 L318 286 Q298 302 274 312 Z"/></clipPath>
+    <g id="sleeve-l-up"><g clip-path="url(#sleeve-lu-clip)"><use href="#stripes"/></g><path class="ol" fill="none" d="M184 272 Q160 266 136 260 L122 286 Q142 302 166 312"/></g>
+    <g id="sleeve-r-up"><g clip-path="url(#sleeve-ru-clip)"><use href="#stripes"/></g><path class="ol" fill="none" d="M256 272 Q280 266 304 260 L318 286 Q298 302 274 312"/></g>
+  </defs>
+
+  <!-- ===== CAT (tuxedo sidekick, hide with #cat {display:none}) ===== -->
+  <g id="cat" transform="translate(30 500)">
+    <path class="ol" d="M90 118 Q130 120 118 80 Q112 60 96 74" fill="none" stroke="#2b2b33" stroke-width="12"/>
+    <path class="ol" d="M20 120 Q10 70 40 58 L80 58 Q108 70 98 120 Z" fill="#2b2b33"/>
+    <path d="M44 120 Q46 80 60 72 Q74 80 76 120 Z" fill="#fff"/>
+    <ellipse class="ol" cx="40" cy="120" rx="12" ry="7" fill="#fff"/>
+    <ellipse class="ol" cx="80" cy="120" rx="12" ry="7" fill="#fff"/>
+    <path class="ol" d="M22 40 L18 2 L44 20 Q60 14 76 20 L102 2 L98 40 Q102 66 60 68 Q18 66 22 40 Z" fill="#2b2b33"/>
+    <path d="M60 30 Q46 40 44 66 L76 66 Q74 40 60 30 Z" fill="#fff"/>
+    <path d="M26 10 L40 22 L28 28 Z M94 10 L80 22 L92 28 Z" fill="#f7a8c4"/>
+    <ellipse cx="44" cy="38" rx="6" ry="7" fill="#c8d96a"/><ellipse cx="76" cy="38" rx="6" ry="7" fill="#c8d96a"/>
+    <ellipse cx="44" cy="39" rx="2" ry="5" fill="#222"/><ellipse cx="76" cy="39" rx="2" ry="5" fill="#222"/>
+    <path d="M56 48 L64 48 L60 53 Z" fill="#f48aa8"/>
+    <path d="M60 53 Q56 58 52 56 M60 53 Q64 58 68 56" fill="none" stroke="#3a2620" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== HAIR BACK ===== -->
+  <g id="hair-back">
+    <path class="ol" fill="#3b2419" d="M120 170 Q108 78 210 66 Q312 72 300 170 Q318 208 306 238 Q328 262 312 284 Q320 304 296 310 Q276 314 270 292 L170 292 Q164 314 144 310 Q120 304 128 284 Q112 262 134 238 Q122 208 120 170 Z"/>
+  </g>
+
+  <!-- ===== BODY ===== -->
+  <g id="body">
+    <!-- legs: soft, curvy -->
+    <path class="ol" fill="#e8b48f" d="M162 490 C158 520 168 536 172 548 C166 566 176 580 178 588 L198 588 C200 576 202 562 200 548 C206 530 211 512 210 490 Z"/>
+    <path class="ol" fill="#e8b48f" d="M278 490 C282 520 272 536 268 548 C274 566 264 580 262 588 L242 588 C240 576 238 562 240 548 C234 530 229 512 230 490 Z"/>
+    <!-- sneakers -->
+    <path class="ol" fill="#fdfdfb" d="M164 586 L198 584 Q204 604 196 610 L156 610 Q150 596 164 586 Z"/>
+    <path class="ol" fill="#fdfdfb" d="M242 584 L276 586 Q290 596 284 610 L244 610 Q236 604 242 584 Z"/>
+    <!-- white shorts, curvier hips -->
+    <path class="ol" fill="#f8f4ea" d="M172 404 Q220 412 268 404 Q288 446 286 494 L228 498 L220 456 L212 498 L154 494 Q152 446 172 404 Z"/>
+    <path d="M206 414 Q200 438 194 446 M212 414 Q218 436 226 444" stroke="#d8d0bf" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- midriff -->
+    <path class="ol" fill="#e8b48f" d="M172 396 L268 396 L268 410 Q220 416 172 410 Z"/>
+    <!-- neck -->
+    <path class="ol" fill="#e0a982" d="M200 236 L240 236 L242 276 L198 276 Z"/>
+    <!-- rainbow crop top -->
+    <g clip-path="url(#top-clip)"><use href="#stripes"/></g>
+    <path class="ol" fill="none" d="M158 292 Q158 276 178 272 L198 268 Q220 280 242 268 L262 272 Q282 276 282 294 Q276 350 268 402 Q220 410 172 402 Q164 350 158 292 Z"/>
+    <!-- mock neck collar -->
+    <path class="ol" fill="#f7e08a" d="M198 262 Q220 274 242 262 L244 274 Q220 288 196 274 Z"/>
+    <!-- gold necklace -->
+    <path d="M204 278 Q220 300 236 278" fill="none" stroke="#e2b23c" stroke-width="3"/>
+    <!-- watermelon charm -->
+    <g id="watermelon-charm" transform="translate(220 296)">
+      <path d="M-9 0 A9 9 0 0 0 9 0 Z" fill="#ef4f6a" stroke="#2f8a4a" stroke-width="3"/>
+      <circle cx="-3" cy="3" r="1.2" fill="#222"/><circle cx="3" cy="3" r="1.2" fill="#222"/>
+    </g>
+  </g>
+
+  <!-- ===== HEAD ===== -->
+  <g id="head">
+    <!-- face -->
+    <path id="face" class="ol" fill="#eab894" d="M146 150 Q146 88 220 86 Q294 88 294 150 L292 190 Q288 246 220 252 Q152 246 148 190 Z"/>
+    <!-- freckles -->
+    <g id="freckles" fill="#b8744e" opacity="0.7">
+      <circle cx="178" cy="186" r="2"/><circle cx="188" cy="192" r="1.6"/><circle cx="172" cy="196" r="1.6"/><circle cx="184" cy="180" r="1.4"/>
+      <circle cx="262" cy="186" r="2"/><circle cx="252" cy="192" r="1.6"/><circle cx="268" cy="196" r="1.6"/><circle cx="256" cy="180" r="1.4"/>
+      <circle cx="214" cy="178" r="1.4"/><circle cx="226" cy="176" r="1.4"/><circle cx="220" cy="184" r="1.2"/>
+    </g>
+    <!-- nose -->
+    <path d="M222 156 Q230 184 222 192 Q216 194 212 190" fill="none" stroke="#a8684a" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- ===== EXPRESSIONS ===== -->
+    <g id="expr-neutral" class="expr">
+      <path d="M168 132 Q184 120 202 128" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <path d="M238 128 Q256 120 272 132" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="186" cy="156" rx="11" ry="13" fill="#fff" stroke="#3a2620" stroke-width="3"/>
+      <ellipse cx="254" cy="156" rx="11" ry="13" fill="#fff" stroke="#3a2620" stroke-width="3"/>
+      <circle cx="188" cy="158" r="8" fill="#5a3320"/><circle cx="256" cy="158" r="8" fill="#5a3320"/>
+      <circle cx="191" cy="154" r="3" fill="#fff"/><circle cx="259" cy="154" r="3" fill="#fff"/>
+      <ellipse cx="170" cy="204" rx="14" ry="8" fill="#f28c8c" opacity="0.45"/>
+      <ellipse cx="270" cy="204" rx="14" ry="8" fill="#f28c8c" opacity="0.45"/>
+      <path d="M196 212 Q220 230 244 212" fill="none" stroke="#8a3a3a" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="expr-happy" class="expr">
+      <path d="M166 124 Q184 108 204 120" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <path d="M236 120 Q256 108 274 124" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <path d="M172 160 Q186 142 200 160" fill="none" stroke="#2a1a14" stroke-width="6" stroke-linecap="round"/>
+      <path d="M240 160 Q254 142 268 160" fill="none" stroke="#2a1a14" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="168" cy="200" rx="16" ry="10" fill="#f27c7c" opacity="0.55"/>
+      <ellipse cx="272" cy="200" rx="16" ry="10" fill="#f27c7c" opacity="0.55"/>
+      <path d="M188 204 Q220 210 252 204 Q248 244 220 244 Q192 244 188 204 Z" fill="#8a2a36" stroke="#3a2620" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M192 206 Q220 212 248 206 L246 216 Q220 220 194 216 Z" fill="#fff"/>
+      <path d="M204 234 Q220 226 236 234 Q228 242 220 242 Q212 242 204 234 Z" fill="#f07c8c"/>
+      <g fill="#ffd34d" stroke="#3a2620" stroke-width="2">
+        <path d="M130 110 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z"/>
+        <path d="M312 96 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z"/>
+      </g>
+    </g>
+    <g id="expr-sad" class="expr">
+      <path d="M170 132 Q186 132 202 120" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <path d="M238 120 Q254 132 270 132" fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="186" cy="158" rx="11" ry="12" fill="#fff" stroke="#3a2620" stroke-width="3"/>
+      <ellipse cx="254" cy="158" rx="11" ry="12" fill="#fff" stroke="#3a2620" stroke-width="3"/>
+      <circle cx="186" cy="162" r="7.5" fill="#5a3320"/><circle cx="254" cy="162" r="7.5" fill="#5a3320"/>
+      <circle cx="189" cy="159" r="2.6" fill="#fff"/><circle cx="257" cy="159" r="2.6" fill="#fff"/>
+      <path d="M174 150 Q186 146 198 150 M242 150 Q254 146 266 150" fill="none" stroke="#3a2620" stroke-width="3" stroke-linecap="round"/>
+      <path d="M200 228 Q220 212 240 228" fill="none" stroke="#8a3a3a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M176 176 Q170 192 176 198 Q184 192 176 176 Z" fill="#7cc8f0" stroke="#3a7ab0" stroke-width="2"/>
+    </g>
+
+    <!-- hair front: bangs/side strands -->
+    <g id="hair-front">
+      <path class="ol" fill="#3b2419" d="M144 168 Q138 96 214 84 Q290 82 298 160 Q286 120 252 104 Q232 112 208 104 Q170 112 156 150 Q150 160 144 168 Z"/>
+      <path class="ol" fill="#3b2419" d="M150 136 Q114 168 128 206 Q110 230 126 256 Q108 282 132 304 Q152 316 164 298 Q150 282 162 264 Q148 242 158 222 Q146 200 154 180 Z"/>
+      <path class="ol" fill="#3b2419" d="M290 136 Q326 168 312 206 Q330 230 314 256 Q332 282 308 304 Q288 316 276 298 Q290 282 278 264 Q292 242 282 222 Q294 200 286 180 Z"/>
+      <path d="M176 104 Q198 96 218 100 M236 100 Q262 102 280 122 M134 214 Q126 236 140 252 Q128 272 142 292 M306 214 Q314 236 300 252 Q312 272 298 292" stroke="#8a5536" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ears + gold hoop/pearl earrings (drawn over hair) -->
+    <ellipse class="ol" cx="140" cy="176" rx="12" ry="18" fill="#e0a982"/>
+    <ellipse class="ol" cx="300" cy="176" rx="12" ry="18" fill="#e0a982"/>
+    <g id="earrings">
+      <circle cx="140" cy="198" r="6" fill="none" stroke="#e2b23c" stroke-width="3"/>
+      <circle cx="300" cy="198" r="6" fill="none" stroke="#e2b23c" stroke-width="3"/>
+      <circle cx="140" cy="206" r="4" fill="#fff8ee" stroke="#d8c8b0" stroke-width="1.5"/>
+      <circle cx="300" cy="206" r="4" fill="#fff8ee" stroke="#d8c8b0" stroke-width="1.5"/>
+    </g>
+    <!-- amber sunglasses pushed up on head -->
+    <g id="sunglasses">
+      <path d="M150 92 Q220 70 290 92" fill="none" stroke="#c46a2a" stroke-width="5"/>
+      <rect x="160" y="62" width="50" height="40" rx="18" fill="#3a2a2a" stroke="#c46a2a" stroke-width="7"/>
+      <rect x="230" y="62" width="50" height="40" rx="18" fill="#3a2a2a" stroke="#c46a2a" stroke-width="7"/>
+      <path d="M210 80 Q220 74 230 80" fill="none" stroke="#c46a2a" stroke-width="6"/>
+      <path d="M170 72 L184 70 M240 72 L254 70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- ===== CRANK ARM (animate this group; pivot = shoulder 286,304) ===== -->
+  <!-- ===== ARMS: one pose per expression, always coming out of the sleeves ===== -->
+  <g id="arms">
+    <g id="pose-neutral" class="expr">
+      <g id="arm-l-neutral"><path d="M150 316 Q140 372 146 432" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M150 316 Q140 372 146 432" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <g id="arm-r-neutral"><path d="M290 316 Q300 372 294 432" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M290 316 Q300 372 294 432" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <use href="#sleeve-l"/><use href="#sleeve-r"/>
+    </g>
+    <g id="pose-happy" class="expr">
+      <g id="arm-l-happy"><path d="M162 292 Q112 262 90 192" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M162 292 Q112 262 90 192" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <g id="arm-r-happy"><path d="M278 292 Q328 262 350 192" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M278 292 Q328 262 350 192" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <use href="#sleeve-l-up"/><use href="#sleeve-r-up"/>
+    </g>
+    <g id="pose-sad" class="expr">
+      <g id="arm-l-sad"><path d="M150 318 Q158 382 178 424" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M150 318 Q158 382 178 424" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <g id="arm-r-sad"><path d="M290 318 Q282 382 262 424" fill="none" stroke="#3a2620" stroke-width="25" stroke-linecap="round"/><path d="M290 318 Q282 382 262 424" fill="none" stroke="#e8b48f" stroke-width="17" stroke-linecap="round"/></g>
+      <use href="#sleeve-l"/><use href="#sleeve-r"/>
+    </g>
+  </g>
+<script><![CDATA[
+    window.addEventListener('message', function (event) {
+      var data = event.data;
+      if (!data || data.type !== 'mind-meld-character') return;
+      var root = document.documentElement;
+      var mood = data.mood;
+      root.setAttribute('data-expression', mood === 'happy' || mood === 'sad' ? mood : 'neutral');
+      root.classList.remove('idle', 'cranking', 'happy', 'sad');
+      if (mood) root.classList.add(mood);
+    });
+  ]]></script>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3YTQ0M2FlYS05Y2VhLTRmYjMtOTJmNS0wYjc1MjVlYmM5N2UAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaK8bDArDfSp4jlxofKV/wDQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3N2FmZjEwNi02YmNiLTRhZTctOTcwMi1lNTg1Y2NlODZlNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoquoKUJ0cjf8yrTIpl94VvgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggho3/c7u2/tWbexYQpMt+xISAFUGprWaFaK6R5o7KyUekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPkFdzXJn28Qg/x4mROFwJUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIN4gJtgpXUzMQMLl1IqLn6sruEXS+kUK9QYkT+4jdtuwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTkoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdhNDQzYWVhLTljZWEtNGZiMy05MmY1LTBiNzUyNWViYzk3ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmE1ZDNjY2Y5LWYxOTQtNDhkNy04N2U3LTI2NDkyMTdiZTEyZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCGjf9zu7b+1Zt7FhCky37EhIAVQamtZoVorpHmjsrJR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggJB0Kd2cNinugo6qee9GX39gftd/f/hogNUt2d7ejnAOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkdMrEY1aoqFlymPq57hxg7DxbPwYM7o2ule38rBfdHt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI6OFQnUm07LtDowHDengDPcizxoRCoqiVzznia7SCzZnalBEqcgcMe0Q6OhrDhjEfGLfYDnU+XOjlyuqPttitE=</c2pa:manifest></metadata></svg>
