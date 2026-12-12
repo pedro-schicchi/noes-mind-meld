@@ -18,7 +18,7 @@
 
   /* ========== 1. CONFIG & HELPERS ========== */
 
-  const WIN_SCORE = 10;
+  const DEFAULT_WIN_SCORE = 10;
   const BAND_DEG = 7;          // width of ONE scoring band, in degrees (5 bands = 35°)
   const FACE_R = 100;          // dial face radius (SVG units)
 
@@ -99,6 +99,7 @@
     shownScores: [0, 0],       // what the scoreboard shows (for the count-up)
     active: 0,                 // index of the team whose turn it is
     bonusEnabled: false,
+    winScore: DEFAULT_WIN_SCORE,
     deck: [],                  // shuffled card indexes not yet used this session
     cardIndex: -1,
     redrawUsed: false,
@@ -125,10 +126,16 @@
     starterLabels: [$('starter-a-label'), $('starter-b-label')],
     bonusToggle: $('bonus-toggle'),
 
+    winScoreInput: $('win-score'),
+    howToWinScore: $('how-to-win-score'),
+
     teamBoxes: [$('team-0'), $('team-1')],
     teamNames: [$('team-0-name'), $('team-1-name')],
     teamScores: [$('team-0-score'), $('team-1-score')],
     teamProgress: [$('team-0-progress'), $('team-1-progress')],
+    goal: $('scoreboard-goal'),
+    goalScore: $('goal-score'),
+
     muteBtn: $('mute-btn'),
     quitBtn: $('quit-btn'),
 
@@ -489,7 +496,7 @@
   /** Winner index, or null if nobody reached the goal. Tie → the team that just played. */
   function findWinner() {
     const [a, b] = state.teams.map((t) => t.score);
-    if (a < WIN_SCORE && b < WIN_SCORE) return null;
+    if (a < state.winScore && b < state.winScore) return null;
     if (a === b) return state.active;
     return a > b ? 0 : 1;
   }
@@ -517,8 +524,9 @@
     state.cardIndex = state.deck.pop();
   }
 
-  function startGame({ names, starter, bonus }) {
+  function startGame({ names, starter, bonus, winScore }) {
     state.teams = names.map((name) => ({ name, score: 0 }));
+    state.winScore = winScore;
     state.shownScores = [0, 0];
     state.active = starter;
     state.bonusEnabled = bonus;
@@ -688,7 +696,7 @@
   function playAgain() {
     const starter = state.winner === 0 ? 1 : 0;
     Confetti.clear();
-    startGame({ names: state.teams.map((t) => t.name), starter, bonus: state.bonusEnabled });
+    startGame({ names: state.teams.map((t) => t.name), starter, bonus: state.bonusEnabled, winScore: state.winScore });
   }
 
   function backToSetup() {
@@ -712,16 +720,18 @@
 
   /** Scores, progress bars and (optionally) a count-up animation. */
   function renderScoreboard(animate = false) {
+    dom.goal.textContent = `First to ${state.winScore}`;
     state.teams.forEach((team, i) => {
       dom.teamNames[i].textContent = team.name;
       dom.teamNames[i].title = team.name;
-      dom.teamProgress[i].style.width = `${(Math.min(team.score, WIN_SCORE) / WIN_SCORE) * 100}%`;
+      dom.teamProgress[i].style.width = `${(Math.min(team.score, state.winScore) / state.winScore) * 100}%`;
 
       const from = state.shownScores[i];
       const to = team.score;
       state.shownScores[i] = to;
       if (!animate || from === to) {
         dom.teamScores[i].textContent = to;
+        dom.goalScore.textContent = state.winScore;
         return;
       }
       tween(from, to, dur('count'), ease.outCubic, (v) => { dom.teamScores[i].textContent = Math.round(v); });
@@ -984,8 +994,11 @@
     if (names[0].toLowerCase() === names[1].toLowerCase()) names = [`${names[0]} 1`, `${names[1]} 2`];
     const choice = dom.form.querySelector('input[name="starter"]:checked').value;
     const starter = choice === 'random' ? (Math.random() < 0.5 ? 0 : 1) : Number(choice);
+    const winScore = clamp(Number.parseInt(dom.winScoreInput.value, 10) || DEFAULT_WIN_SCORE, 1, 100);
+    dom.winScoreInput.value = String(winScore);
+    dom.howToWinScore.textContent = String(winScore);
     Sound.play('card');
-    startGame({ names, starter, bonus: dom.bonusToggle.checked });
+    startGame({ names, starter, bonus: dom.bonusToggle.checked, winScore });
   }
 
   /* ---- Wire everything up ---- */

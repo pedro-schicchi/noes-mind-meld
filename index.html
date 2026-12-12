@@ -49,6 +49,12 @@
           </span>
         </label>
 
+        <div class="win-score-setting">
+          <label for="win-score"><strong>Winning score</strong></label>
+          <input id="win-score" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" aria-describedby="win-score-help">
+          <small id="win-score-help">First team to reach this score wins.</small>
+        </div>
+
         <button class="btn btn--primary btn--big" type="submit">Let's play! ▶</button>
       </form>
 
@@ -58,7 +64,7 @@
           <li>Your team picks a <b>clue-giver</b>. Everyone else looks away while they <b>Peek</b> at the hidden target.</li>
           <li>The clue-giver says a clue out loud that sits on the spectrum, e.g. <i>Cold ↔ Hot</i>: "a cup of tea".</li>
           <li>The team drags the <b>red pointer</b> to where they think the target is, then <b>Reveal</b>!</li>
-          <li>Center band = <b>4</b>, next to it = <b>3</b>, outer bands = <b>2</b>. First team to <b>10</b> wins.</li>
+          <li>Center band = <b>4</b>, next to it = <b>3</b>, outer bands = <b>2</b>. First team to <b id="how-to-win-score">10</b> wins.</li>
         </ol>
       </details>
     </div>
@@ -80,7 +86,7 @@
       </div>
 
       <div class="scoreboard__mid">
-        <div class="goal">First to <b>10</b></div>
+        <div class="goal" id="scoreboard-goal">First to <b id="goal-score">10</b></div>
         <div class="scoreboard__tools">
           <button id="mute-btn" class="icon-btn" type="button" aria-pressed="false" title="Mute sounds (M)" aria-label="Mute sounds">🔊</button>
           <button id="quit-btn" class="icon-btn" type="button" title="Back to setup" aria-label="Back to setup">✕</button>
